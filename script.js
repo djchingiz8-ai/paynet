@@ -99,14 +99,24 @@ async function login() {
 }
 
 // AUTH TEKSHIRISH
-// AUTH TEKSHIRISH
-onAuthStateChanged(auth, user => {
+
+onAuthStateChanged(auth, async user => {
   if (user) {
     currentUser = user;
-    showMessage("Hisobga avtomatik ulanildi.", "success");
-  } else {
-    currentUser = null;
-    showMessage("Firebase hisobiga kirish talab qilinadi.", "error");
+    return;
+  }
+
+  if (loginStarted) return;
+
+  loginStarted = true;
+
+  try {
+    currentUser = await login();
+    showMessage("Firebase hisobiga ulandi.", "success");
+  } catch (error) {
+    showMessage("Kirish xatosi: " + error.message, "error");
+  } finally {
+    loginStarted = false;
   }
 });
 
