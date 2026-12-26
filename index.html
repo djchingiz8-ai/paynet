@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8fafd">
+  <title>PAYNET | Hisobot yuborish</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">P</div>
+    <div>
+      <strong>PAYNET</strong>
+      <small>Hisobot tizimi</small>
+    </div>
+  </div>
+  <span class="online"><i></i> Online</span>
+</header>
+
+<main class="container">
+
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">BOSHQARUV PANELI</span>
+      <h1>Hisobot yuborish</h1>
+      <p>Kunlik ma'lumotlaringizni kiriting.</p>
+    </div>
+    <div class="heading-icon">📊</div>
+  </div>
+
+  <form id="reportForm">
+
+    <!-- ASOSIY MA'LUMOTLAR -->
+    <section class="card">
+      <div class="section-heading">
+        <div class="section-icon blue">₽</div>
+        <div>
+          <h2>Asosiy ma'lumotlar</h2>
+          <p>Paynet va terminal summalari</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="employeeName">Xodim ismi</label>
+        <input
+          type="text"
+          id="employeeName"
+          placeholder="Masalan: Eldos yoki Javohir"
+          maxlength="60"
+          required
+        >
+      </div>
+
+      <div class="field-grid">
+
+        <div class="field">
+          <label for="paynet">Paynet summa</label>
+          <div class="input-wrap">
+            <input
+              type="number"
+              id="paynet"
+              min="0"
+              step="any"
+              placeholder="0"
+            >
+            <span>so'm</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="leviy">Leviy</label>
+          <div class="input-wrap">
+            <input
+              type="number"
+              id="leviy"
+              min="0"
+              step="any"
+              placeholder="0"
+            >
+            <span>so'm</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="terminal">Terminal</label>
+          <div class="input-wrap">
+            <input
+              type="number"
+              id="terminal"
+              min="0"
+              step="any"
+              placeholder="0"
+            >
+            <span>so'm</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SIM KARTA -->
+    <section class="card">
+      <div class="section-heading">
+        <div class="section-icon purple">SIM</div>
+        <div>
+          <h2>SIM karta savdosi</h2>
+          <p>Har bir operator bo'yicha sotilgan soni</p>
+        </div>
+      </div>
+
+      <div class="operator-grid">
+
+        <div class="operator-item">
+          <div class="operator-logo ucell-logo">U</div>
+          <div class="operator-info">
+            <strong>Ucell</strong>
+            <small>Ucell SIM</small>
+          </div>
+          <input type="number" id="ucell" min="0" step="1"
+            value="0" aria-label="Ucell soni">
+        </div>
+
+        <div class="operator-item">
+          <div class="operator-logo beeline-logo">B</div>
+          <div class="operator-info">
+            <strong>Beeline</strong>
+            <small>Beeline SIM</small>
+          </div>
+          <input type="number" id="beeline" min="0" step="1"
+            value="0" aria-label="Beeline soni">
+        </div>
+
+        <div class="operator-item">
+          <div class="operator-logo mobiuz-logo">M</div>
+          <div class="operator-info">
+            <strong>Mobiuz</strong>
+            <small>Mobiuz SIM</small>
+          </div>
+          <input type="number" id="mobiuz" min="0" step="1"
+            value="0" aria-label="Mobiuz soni">
+        </div>
+
+        <div class="operator-item">
+          <div class="operator-logo uzmobile-logo">UZ</div>
+          <div class="operator-info">
+            <strong>Uzmobile</strong>
+            <small>Uzmobile SIM</small>
+          </div>
+          <input type="number" id="uzmobile" min="0" step="1"
+            value="0" aria-label="Uzmobile soni">
+        </div>
+
+      </div>
+
+      <div class="sim-total">
+        <span>Jami sotilgan SIM kartalar</span>
+        <strong id="simTotal">0 ta</strong>
+      </div>
+    </section>
+
+    <!-- XARAJATLAR -->
+    <section class="card">
+      <div class="section-heading">
+        <div class="section-icon orange">−</div>
+        <div>
+          <h2>Xarajatlar</h2>
+          <p>Xarajat summasi va uning sababi</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="expense">Xarajat summasi</label>
+        <div class="input-wrap">
+          <input
+            type="number"
+            id="expense"
+            min="0"
+            step="any"
+            placeholder="0"
+          >
+          <span>so'm</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="expenseReason">Xarajat sababi</label>
+        <textarea
+          id="expenseReason"
+          rows="3"
+          placeholder="Masalan: yo'l xarajati, internet, boshqa xarajat..."
+        ></textarea>
+      </div>
+    </section>
+
+    <!-- YUBORISH -->
+    <div class="submit-card">
+      <div class="submit-info">
+        <strong>Hisobot tayyormi?</strong>
+        <p>Ma'lumotlarni tekshirib yuboring.</p>
+      </div>
+
+      <button type="submit" id="sendBtn">
+        <span>Hisobotni yuborish</span>
+        <span class="arrow">→</span>
+      </button>
+
+      <p id="message" role="status"></p>
+    </div>
+
+  </form>
+
+  <footer>PAYNET HISOBOT PRO · 2026</footer>
+
+</main>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
