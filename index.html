@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#f8fafd">
   <title>PAYNET | Hisobot yuborish</title>
   <link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/png" href="./Image/images.jpg">
-<link rel="apple-touch-icon" href="./Image/images.jpg">
+  <link rel="icon" type="image/png" href="./Image/images.jpg">
+  <link rel="apple-touch-icon" href="./Image/images.jpg">
 </head>
 <body>
 
@@ -48,27 +48,17 @@
 
       <div class="field">
         <label for="employeeName">Xodim ismi</label>
-        <input
-          type="text"
-          id="employeeName"
+        <input type="text" id="employeeName"
           placeholder="Masalan: Eldos yoki Javohir"
-          maxlength="60"
-          required
-        >
+          maxlength="60" required>
       </div>
 
       <div class="field-grid">
-
         <div class="field">
           <label for="paynet">Paynet summa</label>
           <div class="input-wrap">
-            <input
-              type="number"
-              id="paynet"
-              min="0"
-              step="any"
-              placeholder="0"
-            >
+            <input type="number" id="paynet" min="0"
+              step="any" placeholder="0">
             <span>so'm</span>
           </div>
         </div>
@@ -76,13 +66,8 @@
         <div class="field">
           <label for="leviy">Leviy</label>
           <div class="input-wrap">
-            <input
-              type="number"
-              id="leviy"
-              min="0"
-              step="any"
-              placeholder="0"
-            >
+            <input type="number" id="leviy" min="0"
+              step="any" placeholder="0">
             <span>so'm</span>
           </div>
         </div>
@@ -90,17 +75,11 @@
         <div class="field">
           <label for="terminal">Terminal</label>
           <div class="input-wrap">
-            <input
-              type="number"
-              id="terminal"
-              min="0"
-              step="any"
-              placeholder="0"
-            >
+            <input type="number" id="terminal" min="0"
+              step="any" placeholder="0">
             <span>so'm</span>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -110,52 +89,84 @@
         <div class="section-icon purple">SIM</div>
         <div>
           <h2>SIM karta savdosi</h2>
-          <p>Har bir operator bo'yicha sotilgan soni</p>
+          <p>Barcha operatorlarning sotilgan raqamlari</p>
         </div>
       </div>
 
-      <div class="operator-grid">
-
-        <div class="operator-item">
+      <!-- UCELL -->
+      <div class="phone-operator ucell-box">
+        <div class="phone-title">
           <div class="operator-logo ucell-logo">U</div>
           <div class="operator-info">
             <strong>Ucell</strong>
-            <small>Ucell SIM</small>
+            <small>Telefon raqamlari</small>
           </div>
-          <input type="number" id="ucell" min="0" step="1"
-            value="0" aria-label="Ucell soni">
+          <span class="count-badge" id="ucellCount">0 ta</span>
         </div>
 
-        <div class="operator-item">
-          <div class="operator-logo beeline-logo">B</div>
-          <div class="operator-info">
-            <strong>Beeline</strong>
-            <small>Beeline SIM</small>
-          </div>
-          <input type="number" id="beeline" min="0" step="1"
-            value="0" aria-label="Beeline soni">
+        <div class="field">
+          <label for="ucellNumbers">Ucell raqamlari</label>
+          <textarea id="ucellNumbers" class="phone-textarea"
+            placeholder="934567878&#10;945678989"></textarea>
+          <small class="input-hint">Har bir raqamni yangi qatordan yozing.</small>
         </div>
+      </div>
 
-        <div class="operator-item">
-          <div class="operator-logo mobiuz-logo">M</div>
-          <div class="operator-info">
-            <strong>Mobiuz</strong>
-            <small>Mobiuz SIM</small>
-          </div>
-          <input type="number" id="mobiuz" min="0" step="1"
-            value="0" aria-label="Mobiuz soni">
-        </div>
-
-        <div class="operator-item">
+      <!-- UZMOBILE -->
+      <div class="phone-operator uzmobile-box">
+        <div class="phone-title">
           <div class="operator-logo uzmobile-logo">UZ</div>
           <div class="operator-info">
             <strong>Uzmobile</strong>
-            <small>Uzmobile SIM</small>
+            <small>Telefon raqamlari</small>
           </div>
-          <input type="number" id="uzmobile" min="0" step="1"
-            value="0" aria-label="Uzmobile soni">
+          <span class="count-badge" id="uzmobileCount">0 ta</span>
         </div>
 
+        <div class="field">
+          <label for="uzmobileNumbers">Uzmobile raqamlari</label>
+          <textarea id="uzmobileNumbers" class="phone-textarea"
+            placeholder="901234567&#10;911234567"></textarea>
+          <small class="input-hint">Har bir raqamni yangi qatordan yozing.</small>
+        </div>
+      </div>
+
+      <!-- BEELINE -->
+      <div class="phone-operator beeline-box">
+        <div class="phone-title">
+          <div class="operator-logo beeline-logo">B</div>
+          <div class="operator-info">
+            <strong>Beeline</strong>
+            <small>Telefon raqamlari</small>
+          </div>
+          <span class="count-badge" id="beelineCount">0 ta</span>
+        </div>
+
+        <div class="field">
+          <label for="beelineNumbers">Beeline raqamlari</label>
+          <textarea id="beelineNumbers" class="phone-textarea"
+            placeholder="909876543&#10;901112233"></textarea>
+          <small class="input-hint">Har bir raqamni yangi qatordan yozing.</small>
+        </div>
+      </div>
+
+      <!-- MOBIUZ -->
+      <div class="phone-operator mobiuz-box">
+        <div class="phone-title">
+          <div class="operator-logo mobiuz-logo">M</div>
+          <div class="operator-info">
+            <strong>Mobiuz</strong>
+            <small>Telefon raqamlari</small>
+          </div>
+          <span class="count-badge" id="mobiuzCount">0 ta</span>
+        </div>
+
+        <div class="field">
+          <label for="mobiuzNumbers">Mobiuz raqamlari</label>
+          <textarea id="mobiuzNumbers" class="phone-textarea"
+            placeholder="977654321&#10;971234567"></textarea>
+          <small class="input-hint">Har bir raqamni yangi qatordan yozing.</small>
+        </div>
       </div>
 
       <div class="sim-total">
@@ -177,24 +188,16 @@
       <div class="field">
         <label for="expense">Xarajat summasi</label>
         <div class="input-wrap">
-          <input
-            type="number"
-            id="expense"
-            min="0"
-            step="any"
-            placeholder="0"
-          >
+          <input type="number" id="expense"
+            min="0" step="any" placeholder="0">
           <span>so'm</span>
         </div>
       </div>
 
       <div class="field">
         <label for="expenseReason">Xarajat sababi</label>
-        <textarea
-          id="expenseReason"
-          rows="3"
-          placeholder="Masalan: yo'l xarajati, internet, boshqa xarajat..."
-        ></textarea>
+        <textarea id="expenseReason" rows="3"
+          placeholder="Masalan: yo'l xarajati, internet..."></textarea>
       </div>
     </section>
 

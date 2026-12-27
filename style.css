@@ -12,7 +12,7 @@
   --text: #202124;
   --muted: #70757a;
   --border: #e4e8ef;
-  --white: #ffffff;
+  --white: #fff;
 }
 
 body {
@@ -130,11 +130,6 @@ body {
   padding: 25px;
   margin-bottom: 19px;
   box-shadow: 0 2px 8px rgba(60,64,67,.035);
-  transition: box-shadow .2s;
-}
-
-.card:hover {
-  box-shadow: 0 4px 16px rgba(60,64,67,.07);
 }
 
 .section-heading {
@@ -200,6 +195,13 @@ body {
   color: #3c4043;
 }
 
+input, textarea {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+}
+
 .input-wrap {
   display: flex;
   align-items: center;
@@ -208,20 +210,11 @@ body {
   height: 49px;
   overflow: hidden;
   background: #fff;
-  transition: .2s;
 }
 
 .input-wrap:focus-within {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(26,115,232,.12);
-}
-
-input,
-textarea {
-  font-family: inherit;
-  font-size: 14px;
-  color: var(--text);
-  outline: none;
 }
 
 .input-wrap input {
@@ -240,6 +233,15 @@ textarea {
   white-space: nowrap;
 }
 
+.field > input {
+  width: 100%;
+  height: 49px;
+  padding: 0 13px;
+  border: 1px solid #dadce0;
+  border-radius: 10px;
+  background: white;
+}
+
 textarea {
   width: 100%;
   padding: 13px;
@@ -250,26 +252,26 @@ textarea {
   line-height: 1.5;
 }
 
-textarea:focus {
+textarea:focus, .field > input:focus {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(26,115,232,.12);
 }
 
-.operator-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
+/* OPERATORLAR */
+
+.phone-operator {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 17px;
+  margin-bottom: 16px;
+  background: #fff;
 }
 
-.operator-item {
+.phone-title {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 13px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  min-width: 0;
+  gap: 12px;
+  margin-bottom: 17px;
 }
 
 .operator-logo {
@@ -288,6 +290,11 @@ textarea:focus {
   color: #7734bc;
 }
 
+.uzmobile-logo {
+  background: #e5f3ff;
+  color: #1681c4;
+}
+
 .beeline-logo {
   background: #fff5d6;
   color: #b58b00;
@@ -296,11 +303,6 @@ textarea:focus {
 .mobiuz-logo {
   background: #ffe9e9;
   color: #e33c43;
-}
-
-.uzmobile-logo {
-  background: #e5f3ff;
-  color: #1681c4;
 }
 
 .operator-info {
@@ -320,19 +322,30 @@ textarea:focus {
   margin-top: 4px;
 }
 
-.operator-item input {
-  width: 57px;
-  height: 39px;
-  border: 1px solid var(--border);
-  background: #f8fafd;
-  border-radius: 8px;
-  text-align: center;
-  font-weight: 700;
+.count-badge {
+  background: #e8f0fe;
+  color: var(--primary);
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
-.operator-item input:focus {
-  border-color: var(--primary);
+.phone-textarea {
+  min-height: 105px;
+  background: #fff;
+  font-size: 14px;
 }
+
+.input-hint {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+/* JAMI */
 
 .sim-total {
   margin-top: 19px;
@@ -350,6 +363,8 @@ textarea:focus {
   color: var(--primary);
   font-size: 17px;
 }
+
+/* YUBORISH */
 
 .submit-card {
   background: white;
@@ -389,7 +404,6 @@ button {
 
 button:hover {
   background: var(--primary-dark);
-  box-shadow: 0 3px 10px rgba(26,115,232,.2);
 }
 
 button:disabled {
@@ -422,6 +436,8 @@ footer {
   padding: 30px 0 5px;
 }
 
+/* TELEFON */
+
 @media(max-width: 600px) {
   .topbar {
     height: 63px;
@@ -451,26 +467,11 @@ footer {
     gap: 0;
   }
 
-  .operator-grid {
-    grid-template-columns: 1fr;
-  }
-
   .submit-card {
     padding: 18px;
   }
-}
 
-.field > input {
-  width: 100%;
-  height: 49px;
-  padding: 0 13px;
-  border: 1px solid #dadce0;
-  border-radius: 10px;
-  background: white;
-  outline: none;
-}
-
-.field > input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(26,115,232,.12);
+  .phone-operator {
+    padding: 13px;
+  }
 }
