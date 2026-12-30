@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>PAYNET | Hisobotlar</title>
+
+ <style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f4f7fc;
+  --surface: #ffffff;
+  --surface-2: #f8faff;
+  --border: #e5eaf2;
+  --blue: #2563eb;
+  --cyan: #0891b2;
+  --text: #172033;
+  --muted: #718096;
+  --green: #16a36a;
+  --red: #e5485d;
+}
+
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: #f4f7fc;
+  min-height: 100vh;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+/* TOPBAR */
+.topbar {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  padding: 0 30px;
+  gap: 22px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 3px 15px rgba(30,50,90,.05);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-icon {
+  font-size: 29px;
+}
+
+.brand strong {
+  color: #172b4d;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.project {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.project span {
+  color: #94a3b8;
+}
+
+.online {
+  margin-left: auto;
+  color: #15945e;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border: 1px solid #cceedd;
+  background: #effbf4;
+  border-radius: 30px;
+}
+
+.online i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+/* LAYOUT */
+.layout {
+  display: flex;
+  min-height: calc(100vh - 70px);
+}
+
+.sidebar {
+  width: 245px;
+  flex-shrink: 0;
+  padding: 25px 13px;
+  background: #fff;
+  border-right: 1px solid var(--border);
+}
+
+.sidebar-title {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #94a3b8;
+  padding: 12px 15px;
+}
+
+.menu-item {
+  min-height: 47px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 16px;
+  border: 1px solid #dce8ff;
+  border-radius: 12px;
+  background: linear-gradient(110deg,#edf4ff,#f1fbff);
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.menu-item:hover {
+  background: #e5efff;
+}
+
+.menu-item span {
+  font-size: 20px;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.content {
+  max-width: 1350px;
+  margin: auto;
+  padding: 35px;
+}
+
+/* BREADCRUMB */
+.breadcrumb {
+  display: flex;
+  gap: 11px;
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 32px;
+}
+
+.breadcrumb strong {
+  color: #334155;
+}
+
+/* HEADING */
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.heading h1 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -.8px;
+  margin-bottom: 9px;
+  color: #172b4d;
+}
+
+.heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.heading-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg,#2563eb,#06b6d4);
+  color: white;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  font-size: 27px;
+  box-shadow: 0 8px 22px rgba(37,99,235,.2);
+}
+
+/* TOOLBAR */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 19px;
+  margin-bottom: 24px;
+}
+
+.toolbar-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #26364f;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  min-height: 41px;
+  padding: 0 17px;
+  border: 1px solid #dce3ed;
+  background: #fff;
+  border-radius: 10px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover {
+  border-color: var(--blue);
+  background: #f3f7ff;
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: linear-gradient(110deg,#2563eb,#0891b2);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 5px 15px rgba(37,99,235,.17);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(110deg,#1d4ed8,#0e7490);
+  color: white;
+}
+
+/* FILTER */
+.filter-panel {
+  display: none;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 24px;
+  box-shadow: 0 5px 20px rgba(30,50,90,.05);
+}
+
+.filter-panel.show {
+  display: block;
+}
+
+.filter-panel h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+  color: #26364f;
+}
+
+.filter-panel p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.filter-field label {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.filter-field input,
+.filter-field select {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #dce3ed;
+  border-radius: 10px;
+  padding: 0 12px;
+  outline: none;
+  background: #fff;
+  color: #172033;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.filter-status {
+  font-size: 12px;
+  color: var(--green);
+  margin-top: 12px;
+}
+
+/* REPORT CARD */
+.report-card {
+  background: #fff;
+  border: 1px solid #e6ebf2;
+  border-radius: 17px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(30,50,90,.045);
+  transition: .25s;
+}
+
+.report-card:hover {
+  border-color: #c7d9ff;
+  box-shadow: 0 10px 28px rgba(30,50,90,.08);
+  transform: translateY(-2px);
+}
+
+.report-head {
+  padding: 19px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #edf0f5;
+  background: #fbfcff;
+}
+
+.report-name {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.report-icon {
+  height: 43px;
+  width: 43px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg,#2563eb,#0891b2);
+  color: white;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  box-shadow: 0 5px 15px rgba(37,99,235,.16);
+}
+
+.report-name strong {
+  font-size: 14px;
+  color: #26364f;
+}
+
+.report-name small {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+.employee-badge {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #edf4ff;
+  border: 1px solid #d9e7ff;
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.report-date {
+  font-size: 11px;
+  color: #8492a6;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.report-body {
+  padding: 22px;
+}
+
+.section-title {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.7px;
+  color: #2563eb;
+  margin: 23px 0 12px;
+}
+
+.section-title:first-child {
+  margin-top: 0;
+}
+
+.report-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 2px;
+  border-bottom: 1px solid #f0f2f6;
+  font-size: 13px;
+}
+
+.report-row span {
+  color: #718096;
+}
+
+.report-row strong {
+  color: #26364f;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* EXPENSE */
+.reason {
+  margin-top: 13px;
+  background: #fff9eb;
+  border: 1px solid #f8e5b7;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #8a5a12;
+}
+
+.reason strong {
+  display: block;
+  color: #b7791f;
+  margin-bottom: 5px;
+}
+
+/* SIM OPERATORS */
+.sim-click {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 15px;
+  margin: 7px 0;
+  border: 1px solid #e5eaf2;
+  border-radius: 13px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+  transition: .2s;
+}
+
+.sim-click:hover {
+  background: #f5f8ff;
+  border-color: #b9d0ff;
+  transform: translateX(3px);
+}
+
+.sim-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sim-symbol {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  box-shadow: 0 3px 10px rgba(30,50,90,.08);
+}
+
+.sim-click strong {
+  font-size: 13px;
+  color: #26364f;
+}
+
+.sim-click small {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.sim-count {
+  font-weight: 900;
+  color: #2563eb;
+  font-size: 14px;
+}
+
+.sim-arrow {
+  color: #94a3b8;
+  margin-left: 10px;
+  font-size: 17px;
+}
+
+.sim-details {
+  display: none;
+  margin: 0 0 11px;
+  padding: 12px 16px;
+  background: #f7faff;
+  border: 1px solid #dce8ff;
+  border-radius: 12px;
+}
+
+.sim-details.open {
+  display: block;
+  animation: simOpen .22s ease-out;
+}
+
+@keyframes simOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sim-number {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 2px;
+  border-bottom: 1px solid #e8edf5;
+  font-size: 13px;
+}
+
+.sim-number:last-child {
+  border-bottom: 0;
+}
+
+.sim-number span {
+  color: #26364f;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.sim-number small {
+  color: #15945e;
+  background: #eaf9f0;
+  border: 1px solid #cceedd;
+  border-radius: 20px;
+  padding: 4px 9px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.sim-empty {
+  font-size: 12px;
+  color: #8492a6;
+  padding: 9px 0;
+}
+
+/* CALCULATION */
+.calculation {
+  background: linear-gradient(135deg,#f0f5ff,#effbff);
+  border: 1px solid #d9e7ff;
+  border-radius: 15px;
+  padding: 19px;
+  margin-top: 23px;
+}
+
+.calculation h3 {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #2563eb;
+  margin-bottom: 13px;
+}
+
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 13px;
+}
+
+.calc-row span {
+  color: #718096;
+}
+
+.calc-row strong {
+  color: #26364f;
+}
+
+.calc-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #dce6f5;
+  margin-top: 10px;
+  padding-top: 17px;
+}
+
+.calc-result span {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+.calc-result strong {
+  color: var(--green);
+  font-size: 22px;
+  text-align: right;
+}
+
+.calc-result.negative span,
+.calc-result.negative strong {
+  color: var(--red);
+}
+
+/* EMPTY */
+.empty {
+  padding: 70px 15px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 14px;
+  background: #fff;
+  border: 1px dashed #dce3ed;
+  border-radius: 17px;
+}
+
+.empty-icon {
+  font-size: 38px;
+  margin-bottom: 13px;
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 30px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+  color: #94a3b8;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f4f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #93b4f5;
+}
+
+/* MOBILE */
+@media (max-width: 750px) {
+  .topbar {
+    height: 62px;
+    padding: 0 14px;
+    gap: 12px;
+  }
+
+  .brand strong {
+    font-size: 19px;
+  }
+
+  .project {
+    display: none;
+  }
+
+  .online {
+    font-size: 10px;
+    padding: 7px 10px;
+  }
+
+  .sidebar {
+    width: 57px;
+    padding: 18px 5px;
+  }
+
+  .sidebar-title {
+    display: none;
+  }
+
+  .menu-item {
+    justify-content: center;
+    padding: 0;
+    font-size: 0;
+    min-height: 45px;
+  }
+
+  .content {
+    padding: 23px 13px;
+  }
+
+  .breadcrumb {
+    margin-bottom: 25px;
+  }
+
+  .heading h1 {
+    font-size: 26px;
+  }
+
+  .heading-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .toolbar-actions {
+    width: 100%;
+  }
+
+  .toolbar-actions button {
+    flex: 1;
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .report-head,
+  .report-body {
+    padding: 15px;
+  }
+
+  .report-date {
+    font-size: 10px;
+    white-space: normal;
+  }
+
+  .report-name {
+    gap: 9px;
+  }
+
+  .report-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .calc-result strong {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 390px) {
+  .sidebar {
+    width: 49px;
+  }
+
+  .content {
+    padding: 18px 10px;
+  }
+
+  .report-head {
+    align-items: flex-start;
+  }
+
+  .report-date {
+    max-width: 95px;
+  }
+
+  .sim-click {
+    padding: 12px 10px;
+  }
+
+  .sim-symbol {
+    width: 33px;
+    height: 33px;
+  }
+}
+
+ </style>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">🔥</span><strong>PAYNET</strong>
+      </div>
+      <div class="project">
+        <strong>paynet</strong><span>▼</span><span>›</span
+        ><span>Hisobotlar</span>
+      </div>
+      <div class="online"><i></i>Online</div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">ASOSIY</div>
+        <button class="menu-item"><span>▤</span>Hisobotlar</button>
+      </aside>
+
+      <main class="main">
+        <div class="content">
+          <div class="breadcrumb">
+            <span>PAYNET</span><span>›</span><strong>Hisobotlar</strong>
+          </div>
+
+          <div class="heading">
+            <div>
+              <h1>Hisobotlar</h1>
+              <p>Barcha yuborilgan hisobotlar.</p>
+            </div>
+            <div class="heading-icon">▤</div>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-title">Hisobotlar bazasi</div>
+            <div class="toolbar-actions">
+              <button class="btn" id="filterBtn">⚙ Sana / vaqt</button>
+              <button class="btn btn-primary" id="refreshBtn">
+                ↻ Yangilash
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-panel" id="filterPanel">
+            <h3>Hisobotlarni tekshirish</h3>
+            <p>Xodim, sana va vaqt bo‘yicha hisobotlarni qidiring.</p>
+            <div class="filter-grid">
+              <div class="filter-field">
+                <label>Xodimni tanlang</label>
+                <select id="employeeFilter">
+                  <option value="">Barcha xodimlar</option>
+                </select>
+              </div>
+              <div class="filter-field">
+                <label>Boshlanish sanasi va vaqti</label>
+                <input type="datetime-local" id="startDate" />
+              </div>
+              <div class="filter-field">
+                <label>Tugash sanasi va vaqti</label>
+                <input type="datetime-local" id="endDate" />
+              </div>
+            </div>
+            <div class="filter-actions">
+              <button class="btn" id="clearBtn">Tozalash</button>
+              <button class="btn btn-primary" id="applyBtn">Tekshirish</button>
+            </div>
+            <div class="filter-status" id="filterStatus"></div>
+          </div>
+
+          <div id="reports">
+            <div class="empty">Hisobotlar yuklanmoqda...</div>
+          </div>
+          <div class="footer">PAYNET · FIREBASE DATABASE</div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+      import {
+        getAuth,
+        signInWithEmailAndPassword,
+        onAuthStateChanged,
+      } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+      import {
+        getFirestore,
+        collection,
+        getDocs,
+      } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+      const firebaseConfig = {
+        apiKey: 'AIzaSyCe2tAPry59lWArTp0rFxPx5J70I18FTSM',
+        authDomain: 'paynet-66ddb.firebaseapp.com',
+        projectId: 'paynet-66ddb',
+        storageBucket: 'paynet-66ddb.firebasestorage.app',
+        messagingSenderId: '159594946429',
+        appId: '1:159594946429:web:fd5148433115e2114db614',
+        measurementId: 'G-XWY1LT37N0',
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      const reports = document.getElementById('reports');
+      const refreshBtn = document.getElementById('refreshBtn');
+      const filterPanel = document.getElementById('filterPanel');
+      const startDate = document.getElementById('startDate');
+      const endDate = document.getElementById('endDate');
+      const employeeFilter = document.getElementById('employeeFilter');
+      const filterStatus = document.getElementById('filterStatus');
+
+      let activeUser = null;
+      let loginStarted = false;
+      let allReports = [];
+
+      function money(value) {
+        return Number(value || 0).toLocaleString('uz-UZ') + " so'm";
+      }
+
+      function getDate(data) {
+        if (data.createdAtClient) {
+          const date = new Date(data.createdAtClient);
+          if (!isNaN(date.getTime())) return date;
+        }
+        if (data.createdAt?.toDate) return data.createdAt.toDate();
+        return null;
+      }
+
+      function dateFormat(data) {
+        const date = getDate(data);
+        return date ? date.toLocaleString('uz-UZ') : 'Sana mavjud emas';
+      }
+
+     function calculate(data) {
+  const paynet = Number(data.paynet || 0);
+  const leviy = Number(data.leviy || 0);
+  const terminal = Number(data.terminal || 0);
+  const expense = Number(data.expense || 0);
+
+  // Terminal umumiy hisobga qo‘shilmaydi
+  const income = paynet + leviy;
+
+  return {
+    paynet,
+    leviy,
+    terminal,
+    expense,
+    income,
+    result: income - expense
+  };
+}
+      function getSimCounts(data) {
+        const old = {
+          Ucell: data.operator === 'Ucell' ? Number(data.simCount || 0) : 0,
+          Beeline: data.operator === 'Beeline' ? Number(data.simCount || 0) : 0,
+          Mobiuz: data.operator === 'Mobiuz' ? Number(data.simCount || 0) : 0,
+          Uzmobile:
+            data.operator === 'Uzmobile' || data.operator === 'Uztelecom'
+              ? Number(data.simCount || 0)
+              : 0,
+        };
+        if (data.simCounts) {
+          return {
+            Ucell: Number(data.simCounts.Ucell || 0),
+            Beeline: Number(data.simCounts.Beeline || 0),
+            Mobiuz: Number(data.simCounts.Mobiuz || 0),
+            Uzmobile: Number(data.simCounts.Uzmobile || 0),
+          };
+        }
+        return old;
+      }
+
+      /* RAQAMLARNI OLISH */
+      function getSimNumbers(data, operator) {
+        const raw = data.simNumbers?.[operator];
+
+        if (Array.isArray(raw)) {
+          return raw
+            .map((item) => {
+              if (typeof item === 'string') return item;
+              return String(item?.number || item?.phone || '');
+            })
+            .filter(Boolean);
+        }
+
+        return [];
+      }
+
+      function addRow(parent, label, value) {
+        const row = document.createElement('div');
+        row.className = 'report-row';
+        const left = document.createElement('span');
+        left.textContent = label;
+        const right = document.createElement('strong');
+        right.textContent = value;
+        row.append(left, right);
+        parent.appendChild(row);
+      }
+
+      function addSection(parent, title) {
+        const heading = document.createElement('div');
+        heading.className = 'section-title';
+        heading.textContent = title;
+        parent.appendChild(heading);
+      }
+
+      /* BOSILADIGAN OPERATOR QATORI */
+      function addSimOperator(parent, operator, count, numbers) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'sim-click';
+
+        const left = document.createElement('div');
+        left.className = 'sim-left';
+
+        const symbol = document.createElement('div');
+        symbol.className = 'sim-symbol';
+
+        const colors = {
+          Ucell: ['#f2e9ff', '#7734bc', 'U'],
+          Beeline: ['#fff5d6', '#b58b00', 'B'],
+          Mobiuz: ['#ffe9e9', '#e33c43', 'M'],
+          Uzmobile: ['#e5f3ff', '#1681c4', 'UZ'],
+        };
+
+        const color = colors[operator];
+        symbol.style.background = color[0];
+        symbol.style.color = color[1];
+        symbol.textContent = color[2];
+
+        const info = document.createElement('div');
+        const title = document.createElement('strong');
+        title.textContent = operator;
+        const subtitle = document.createElement('small');
+        subtitle.textContent = 'Sotilgan SIM raqamlari';
+        info.append(title, subtitle);
+        left.append(symbol, info);
+
+        const right = document.createElement('div');
+        right.style.display = 'flex';
+        right.style.alignItems = 'center';
+
+        const countText = document.createElement('span');
+        countText.className = 'sim-count';
+        countText.textContent = count + ' ta';
+
+        const arrow = document.createElement('span');
+        arrow.className = 'sim-arrow';
+        arrow.textContent = '⌄';
+
+        right.append(countText, arrow);
+        button.append(left, right);
+
+        const details = document.createElement('div');
+        details.className = 'sim-details';
+
+        if (numbers.length) {
+          numbers.forEach((number, index) => {
+            const line = document.createElement('div');
+            line.className = 'sim-number';
+
+            const numberText = document.createElement('span');
+            numberText.textContent = index + 1 + '. ' + number;
+
+            const status = document.createElement('small');
+            status.textContent = 'SIM';
+
+            line.append(numberText, status);
+            details.appendChild(line);
+          });
+        } else {
+          const empty = document.createElement('div');
+          empty.className = 'sim-empty';
+          empty.textContent =
+            count > 0
+              ? 'Raqamlar eski hisobotda saqlanmagan.'
+              : 'Hozircha raqam sotilmagan.';
+          details.appendChild(empty);
+        }
+
+        button.addEventListener('click', () => {
+          details.classList.toggle('open');
+          arrow.textContent = details.classList.contains('open') ? '⌃' : '⌄';
+        });
+
+        parent.append(button, details);
+      }
+
+      function createReport(data) {
+        const calc = calculate(data);
+        const sims = getSimCounts(data);
+
+        const employeeName = String(
+          data.employeeName || 'Ism kiritilmagan',
+        ).trim();
+
+        const card = document.createElement('article');
+        card.className = 'report-card';
+
+        const head = document.createElement('div');
+        head.className = 'report-head';
+
+        const name = document.createElement('div');
+        name.className = 'report-name';
+
+        const icon = document.createElement('div');
+        icon.className = 'report-icon';
+        icon.textContent = employeeName.charAt(0).toUpperCase() || 'P';
+
+        const info = document.createElement('div');
+        const title = document.createElement('strong');
+        title.textContent = 'PAYNET HISOBOT';
+
+        const subtitle = document.createElement('small');
+        subtitle.textContent = 'Yuborilgan hisobot';
+
+        const badge = document.createElement('div');
+        badge.className = 'employee-badge';
+        badge.textContent = 'Xodim: ' + employeeName;
+
+        info.append(title, subtitle, badge);
+        name.append(icon, info);
+
+        const date = document.createElement('div');
+        date.className = 'report-date';
+        date.textContent = dateFormat(data);
+
+        head.append(name, date);
+        card.appendChild(head);
+
+        const body = document.createElement('div');
+        body.className = 'report-body';
+
+        addSection(body, "ASOSIY MA'LUMOTLAR");
+        addRow(body, 'Paynet summa', money(calc.paynet));
+        addRow(body, 'Leviy', money(calc.leviy));
+        addRow(body, 'Terminal', money(calc.terminal));
+
+        addSection(body, 'SIM KARTA SAVDOSI');
+
+        ['Ucell', 'Beeline', 'Mobiuz', 'Uzmobile'].forEach((operator) => {
+          addSimOperator(
+            body,
+            operator,
+            sims[operator],
+            getSimNumbers(data, operator),
+          );
+        });
+
+        const simTotal = Object.values(sims).reduce(
+          (sum, value) => sum + value,
+          0,
+        );
+        addRow(body, 'Jami SIM kartalar', simTotal + ' ta');
+
+        addSection(body, 'XARAJATLAR');
+        addRow(body, 'Xarajat summasi', money(calc.expense));
+
+        if (data.expenseReason) {
+          const reason = document.createElement('div');
+          reason.className = 'reason';
+          const reasonTitle = document.createElement('strong');
+          reasonTitle.textContent = 'Xarajat sababi';
+          const reasonText = document.createElement('span');
+          reasonText.textContent = data.expenseReason;
+          reason.append(reasonTitle, reasonText);
+          body.appendChild(reason);
+        }
+
+        const calculation = document.createElement('div');
+        calculation.className = 'calculation';
+
+        const calcTitle = document.createElement('h3');
+        calcTitle.textContent = 'AVTOMATIK HISOB-KITOB';
+        calculation.appendChild(calcTitle);
+
+        function calcRow(label, value) {
+          const row = document.createElement('div');
+          row.className = 'calc-row';
+          const left = document.createElement('span');
+          left.textContent = label;
+          const right = document.createElement('strong');
+          right.textContent = value;
+          row.append(left, right);
+          calculation.appendChild(row);
+        }
+
+        calcRow('Paynet + Leviy', money(calc.income));
+        calcRow('Xarajat', '− ' + money(calc.expense));
+
+        const result = document.createElement('div');
+        result.className = 'calc-result';
+        if (calc.result < 0) result.classList.add('negative');
+
+        const resultLabel = document.createElement('span');
+        resultLabel.textContent = 'QOLGAN SUMMA';
+
+        const resultValue = document.createElement('strong');
+        resultValue.textContent = money(calc.result);
+
+        result.append(resultLabel, resultValue);
+        calculation.appendChild(result);
+        body.appendChild(calculation);
+
+        card.appendChild(body);
+        return card;
+      }
+
+      function renderReports(list) {
+        reports.replaceChildren();
+
+        if (!list.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty';
+          const icon = document.createElement('div');
+          icon.className = 'empty-icon';
+          icon.textContent = '📂';
+          const text = document.createElement('p');
+          text.textContent = 'Hisobot topilmadi.';
+          empty.append(icon, text);
+          reports.appendChild(empty);
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        list.forEach((item) => fragment.appendChild(createReport(item.data)));
+        reports.appendChild(fragment);
+      }
+
+      function applyFilters() {
+        const startValue = startDate.value;
+        const endValue = endDate.value;
+        const selectedEmployee = employeeFilter.value;
+
+        const start = startValue ? new Date(startValue).getTime() : -Infinity;
+        const end = endValue ? new Date(endValue).getTime() : Infinity;
+
+        if (
+          (startValue && !Number.isFinite(start)) ||
+          (endValue && !Number.isFinite(end))
+        ) {
+          filterStatus.textContent = "Sana yoki vaqt noto'g'ri.";
+          return;
+        }
+
+        if (start > end) {
+          filterStatus.textContent =
+            "Boshlanish vaqti tugash vaqtidan keyin bo'lishi mumkin emas.";
+          return;
+        }
+
+        const filtered = allReports.filter((item) => {
+          const data = item.data;
+          const date = getDate(data);
+
+          if (
+            selectedEmployee &&
+            String(data.employeeName || '')
+              .trim()
+              .toLowerCase() !== selectedEmployee.toLowerCase()
+          )
+            return false;
+
+          if (startValue || endValue) {
+            if (!date) return false;
+            const time = date.getTime();
+            if (time < start || time > end) return false;
+          }
+          return true;
+        });
+
+        renderReports(filtered);
+        filterStatus.textContent = filtered.length + ' ta hisobot topildi.';
+      }
+
+      async function loadReports(user) {
+        refreshBtn.disabled = true;
+        reports.innerHTML =
+          '<div class="empty">Hisobotlar yuklanmoqda...</div>';
+
+        try {
+          const ref = collection(db, 'users', user.uid, 'entries');
+          const snapshot = await getDocs(ref);
+
+          allReports = snapshot.docs.map((doc) => ({
+            id: doc.id,
+            data: doc.data(),
+          }));
+
+          allReports.sort(
+            (a, b) =>
+              (getDate(b.data)?.getTime() || 0) -
+              (getDate(a.data)?.getTime() || 0),
+          );
+
+          /* XODIMLAR RO'YXATINI AVTOMATIK TUZISH */
+          const employees = [
+            ...new Set(
+              allReports
+                .map((item) => String(item.data.employeeName || '').trim())
+                .filter(Boolean),
+            ),
+          ];
+          const previous = employeeFilter.value;
+
+          employeeFilter.replaceChildren();
+          const allOption = document.createElement('option');
+          allOption.value = '';
+          allOption.textContent = 'Barcha xodimlar';
+          employeeFilter.appendChild(allOption);
+
+          employees.sort().forEach((employee) => {
+            const option = document.createElement('option');
+            option.value = employee;
+            option.textContent = employee;
+            employeeFilter.appendChild(option);
+          });
+
+          if (employees.includes(previous)) employeeFilter.value = previous;
+
+          applyFilters();
+        } catch (error) {
+          console.error(error);
+          reports.textContent = 'Firebase xatoligi: ' + error.message;
+        } finally {
+          refreshBtn.disabled = false;
+        }
+      }
+
+      async function login() {
+        const email = prompt('Firebase email manzilingiz:');
+        if (!email) throw new Error('Email kiritilmadi.');
+
+        const password = prompt('Firebase parolingiz:');
+        if (!password) throw new Error('Parol kiritilmadi.');
+
+        const result = await signInWithEmailAndPassword(
+          auth,
+          email.trim(),
+          password,
+        );
+        return result.user;
+      }
+
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          activeUser = user;
+          await loadReports(user);
+          return;
+        }
+
+        if (loginStarted) return;
+        loginStarted = true;
+
+        try {
+          activeUser = await login();
+          await loadReports(activeUser);
+        } catch (error) {
+          reports.textContent = 'Kirish xatosi: ' + error.message;
+        } finally {
+          loginStarted = false;
+        }
+      });
+
+      document.getElementById('filterBtn').addEventListener('click', () => {
+        filterPanel.classList.toggle('show');
+      });
+
+      document
+        .getElementById('applyBtn')
+        .addEventListener('click', applyFilters);
+
+      document.getElementById('clearBtn').addEventListener('click', () => {
+        startDate.value = '';
+        endDate.value = '';
+        employeeFilter.value = '';
+        filterStatus.textContent =
+          'Barcha xodimlarning hisobotlari ko‘rsatilmoqda.';
+        renderReports(allReports);
+      });
+
+      refreshBtn.addEventListener('click', () => {
+        if (activeUser) loadReports(activeUser);
+      });
+    </script>
+  </body>
+</html>
